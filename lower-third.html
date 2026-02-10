@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Lower Third</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+        <script
+        name="graphics-data-definition"
+        type="application/json+gdd">
+        {
+            "$schema":"https://superflytv.github.io/GraphicsDataDefinition/gdd-meta-schema/v1/schema.json",
+            "title": "Lower Thirds",
+            "description":"Description",
+            "type": "object",
+            "gddPlayoutOptions": {
+                "client": {
+                    "dataFormat": "json"
+                }
+            },
+            "properties": {
+                "title": {
+                    "description": "Store titel til lower-third",
+                    "type": "string",
+                    "maxLength": 50,
+                    "gddType": "single-line",
+                    "gddOptions": {}
+                },
+                "subtitle": {
+                    "description": "Mindre undertitel til lower-third",
+                    "type": "string",
+                    "maxLength": 50,
+                    "gddType": "single-line",
+                    "gddOptions": {}
+                }
+            },
+            "render": {
+                "resolutions": [{ "width": 1920, "height": 1080, "framerate": 50 }]
+            }
+        }
+        </script>
+        <script type="text/javascript">
+        window.gddSchema = JSON.parse(
+            document.querySelector('head > script[name="graphics-data-definition"]')
+            .innerHTML
+        );
+        </script>
+        <link rel="stylesheet" href="./src/style.scss">
+    </head>
+    <body>
+        <main style="width: 1920px; height: 1080px;">
+            <div class="graphic" style="position: fixed; opacity: 0; width: 1800px; height: 200px; left: 150px; bottom: 50px;">                
+                <svg viewbox="0 0 1800 200" height="200" width="1800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" x2="100%" y1="0%" y2="0%" gradientTransform="rotate(30)">
+                            <stop id="stop1" stop-color="#f5accd" />
+                            <stop id="stop2" stop-color="#7e3f97" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <path
+                        vector-effect="non-scaling-stroke"
+                        d="M60 10 H700 q10,0 10,10 V130 q0,10 -10, 10 H60 q-10,0 -10,-10 V20 q0,-10 10,-10 Z"
+                        fill="url(#grad1)"
+                    />
+                    
+                    <text>
+                        <tspan class="fira-sans-medium title" x="110" y="70" font-size="60px" fill="black">Placeholder</tspan>
+                        <tspan class="fira-sans-medium subtitle" x="110" y="120" font-size="40px" fill="black"> </tspan>
+                    </text>
+                </svg>
+            </div>
+            <div class="graphic" style="z-index: 40; position: fixed; left: 50px; bottom: 75px; transform-origin: 50% 50%; opacity: 0; width: 200px; height: 200px;">
+                <svg viewbox="0 0 200 200" height="200" width="200" xmlns="http://www.w3.org/2000/svg">  
+                    <image class="sakura" href="./src/sakura.png" x="10" y="10" height="180" width="180" />                  
+                </svg>
+            </div>
+            <div class="details" style="position: fixed; left: 150px; bottom: 0px; opacity: 0; width: 500px; height: 500px;">
+                <svg viewbox="0 0 500 500" height="500" width="500" xmlns="http://www.w3.org/2000/svg">  
+                    <image class="penlight" href="./src/penlight.png" x="190" y="300" height="110" width="110" />
+                    <image class="penlight" href="./src/penlight.png" x="210" y="340" height="90" width="90" />
+                    <image class="orb" href="./src/orb.png" transform="translate(300, 0) scale(-1, 1)" x="0" y="315" height="120" width="120" />
+                    <image class="bow" href="./src/bow.png" x="210" y="320" height="100" width="100" />
+                </svg>
+            </div>
+        </main>
+
+        <script src="./src/index.js"></script>
+    </body>
+</html>

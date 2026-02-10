@@ -1,0 +1,8 @@
+
+/node_modules
+
+# CasparCG stuff
+crt_log.txt
+cef-cache
+_media
+log
