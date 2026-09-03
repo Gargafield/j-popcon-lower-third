@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default {
-  mode: 'development',
+  mode: "development",
   output: {
     path: path.resolve(__dirname, "dist"),
     clean: true,
@@ -14,28 +14,28 @@ export default {
   plugins: [
     new HtmlBundlerPlugin({
       entry: {
-        'lower-third': 'lower-third.html',
-      }
+        "winner-third": "winner-third.html",
+      },
     }),
   ],
-  devtool: 'inline-source-map',
+  devtool: "inline-source-map",
   devServer: {
-    static: './dist',
+    static: "./dist",
   },
   module: {
     rules: [
       {
         test: /\.s?css$/,
-        use: ['css-loader', 'sass-loader'],
+        use: ["css-loader", "sass-loader"],
       },
       {
         test: /\.(png|jpe?g|webp|svg)$/,
-        type: 'asset/resource',
+        type: "asset/resource",
       },
       {
         test: /\.(woff|woff2|eot|ttf|otf)$/i,
-        type: 'asset/resource',
-      }
+        type: "asset/resource",
+      },
     ],
-  }
+  },
 };
